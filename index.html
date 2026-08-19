@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>BogotaFitDeals | adidas Terrex Anylander en WebAR</title>
+
+  <script
+    type="module"
+    src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.1.0/model-viewer.min.js">
+  </script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+  <style>
+    :root {
+      --color-principal: #10241c;
+      --color-secundario: #ffffff;
+      --color-gris: #eef2ec;
+      --color-acento: #ff7a1a;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background-color: var(--color-secundario);
+      color: var(--color-principal);
+      line-height: 1.6;
+    }
+
+    header {
+      background-color: var(--color-principal);
+      color: var(--color-secundario);
+      padding: 20px;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 2rem;
+      letter-spacing: 3px;
+    }
+
+    header p {
+      color: var(--color-acento);
+      font-weight: bold;
+      margin-top: 4px;
+    }
+
+    main {
+      width: min(1100px, 92%);
+      margin: 35px auto;
+    }
+
+    .producto {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 35px;
+      align-items: center;
+    }
+
+    .visor {
+      position: relative;
+      min-height: 500px;
+      background-color: var(--color-gris);
+      border-radius: 18px;
+      overflow: hidden;
+    }
+
+    model-viewer {
+      width: 100%;
+      height: 500px;
+      background-color: var(--color-gris);
+      --poster-color: transparent;
+    }
+
+    .ar-button {
+      position: absolute;
+      left: 50%;
+      bottom: 20px;
+      transform: translateX(-50%);
+      border: none;
+      border-radius: 30px;
+      padding: 14px 24px;
+      background-color: var(--color-acento);
+      color: var(--color-secundario);
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .badge-feria {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      background-color: var(--color-principal);
+      color: var(--color-secundario);
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: bold;
+      letter-spacing: 1px;
+      z-index: 2;
+    }
+
+    .informacion h2 {
+      font-size: 2.2rem;
+      margin-bottom: 6px;
+    }
+
+    .mensaje-promocional {
+      color: var(--color-acento);
+      font-weight: bold;
+      font-size: 1.05rem;
+      margin-bottom: 18px;
+    }
+
+    .descripcion {
+      font-size: 1.05rem;
+      margin-bottom: 20px;
+    }
+
+    .beneficios {
+      margin: 20px 0;
+      padding-left: 22px;
+    }
+
+    .beneficios li {
+      margin-bottom: 6px;
+    }
+
+    .precio-nota {
+      display: inline-block;
+      background-color: var(--color-gris);
+      color: var(--color-principal);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      margin-bottom: 20px;
+    }
+
+    .cta {
+      display: inline-block;
+      background-color: var(--color-principal);
+      color: var(--color-secundario);
+      padding: 15px 28px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: opacity 0.2s ease;
+      margin-bottom: 14px;
+    }
+
+    .cta:hover {
+      opacity: 0.85;
+    }
+
+    .cta-secundarios {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .cta-secundario {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background-color: var(--color-secundario);
+      color: var(--color-principal);
+      border: 2px solid var(--color-principal);
+      padding: 10px 18px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 0.9rem;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .cta-secundario:hover {
+      background-color: var(--color-principal);
+      color: var(--color-secundario);
+    }
+
+    .qr-section {
+      margin-top: 45px;
+      padding: 30px;
+      background-color: var(--color-gris);
+      border-radius: 18px;
+      text-align: center;
+    }
+
+    #qrCode {
+      display: flex;
+      justify-content: center;
+      margin: 20px auto;
+    }
+
+    footer {
+      margin-top: 40px;
+      padding: 25px;
+      background-color: var(--color-principal);
+      color: var(--color-secundario);
+      text-align: center;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 800px) {
+      .producto {
+        grid-template-columns: 1fr;
+      }
+
+      .visor,
+      model-viewer {
+        min-height: 400px;
+        height: 400px;
+      }
+
+      .informacion h2 {
+        font-size: 1.8rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>BOGOTAFITDEALS</h1>
+    <p>Ofertas fitness con actitud outdoor</p>
+  </header>
+
+  <main>
+    <section class="producto">
+      <div class="visor">
+        <span class="badge-feria">Solo en la feria</span>
+        <model-viewer
+          src="adidas_terrex.glb"
+          alt="Modelo tridimensional de los tenis adidas Terrex Anylander"
+          ar
+          ar-modes="webxr scene-viewer quick-look"
+          ar-placement="floor"
+          ar-scale="auto"
+          camera-controls
+          auto-rotate
+          shadow-intensity="1.2"
+          exposure="1"
+          touch-action="pan-y">
+
+          <button class="ar-button" slot="ar-button" type="button">
+            Ver en mi espacio
+          </button>
+        </model-viewer>
+      </div>
+
+      <div class="informacion">
+        <h2>adidas Terrex Anylander</h2>
+        <p class="mensaje-promocional">Del sendero al gimnasio, sin cambiarte de tenis.</p>
+
+        <p class="descripcion">
+          Un tenis versátil pensado para quienes no se detienen: caminata,
+          entrenamiento, gimnasio o el día a día. Combina la agilidad de un
+          tenis running con la protección de una bota de senderismo.
+        </p>
+
+        <ul class="beneficios">
+          <li>Suela Traxion con agarre multidireccional en terrenos irregulares.</li>
+          <li>Malla ligera y transpirable para uso prolongado.</li>
+          <li>Mediasuela EVA acolchada que amortigua cada paso.</li>
+          <li>Lengüeta reforzada que sella el paso de agua y suciedad.</li>
+          <li>Igual de cómodo en el sendero, el gimnasio o la calle.</li>
+        </ul>
+
+        <p class="precio-nota">Precio y disponibilidad actual en Amazon</p>
+
+        <div>
+          <a
+            class="cta"
+            href="https://www.amazon.com/-/es/Adidas-Terrex-Anylander-Zapatos-senderismo/dp/B0F2GQSBPG/ref=sr_1_11?adgrpid=158426868433&dib=eyJ2IjoiMSJ9.amtJDcbYKmZcXgazLclX25KhrVzbVgmNrmeQXe3bVg6bdTXJ6KslaKf0Vxtkxb1LI3orSYgVifkf1ZLqFSvLs4FEeSlRYnGSLR7v-dSj3V3LZNSoIjF68N-beLRAXKtsDR60uPCejtBDU8T1tu-5If4Xbbe1JiCPgQ8yquhGbVKJJEdFMdLHLmnPG23IyzFXZR8uEjjN4eWlsEp4iLQJL_C80j30LID_7KEaBCkx4gLcEXBJvtn5msQKNZG9CXTvfTYVviSwhGHvj8YRtE3LLAXf7OMZOFbHzlLd5Rr41iE.ZEKq3YQSoBdyH11sTlCZCnsE8SqE8F81dppUDg6mT8A&dib_tag=se&hvadid=685301568467&hvdev=c&hvlocphy=9197744&hvnetw=g&hvqmt=e&hvrand=9410898387642561237&hvtargid=kwd-381463763921&hydadcr=963_1015168021&keywords=adidas%2Bterrex%2Bamazon&mcid=e42598a7888f31d883bbd4b0e0371bb6&qid=1787150830&sr=8-11&th=1&psc=1"
+            target="_blank"
+            rel="noopener noreferrer">
+            Comprar ahora en Amazon
+          </a>
+        </div>
+
+        <div class="cta-secundarios">
+          <a class="cta-secundario" href="https://instagram.com/bogotafitdeals" target="_blank" rel="noopener noreferrer">
+            Síguenos en Instagram
+          </a>
+          <a class="cta-secundario" href="https://wa.me/573000000000" target="_blank" rel="noopener noreferrer">
+            Escríbenos por WhatsApp
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="qr-section">
+      <h2>Explora los Terrex desde tu celular</h2>
+      <p>
+        Escanea el código QR para ver el modelo en 3D y activar la realidad
+        aumentada directamente desde tu navegador, sin instalar nada.
+      </p>
+
+      <div id="qrCode"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>BogotaFitDeals · Experiencia comercial WebAR · Feria de Emprendimiento y Tecnología</p>
+  </footer>
+
+  <script>
+    new QRCode(document.querySelector("#qrCode"), {
+      text: window.location.href,
+      width: 180,
+      height: 180,
+      correctLevel: QRCode.CorrectLevel.H
+    });
+  </script>
+</body>
+</html>
